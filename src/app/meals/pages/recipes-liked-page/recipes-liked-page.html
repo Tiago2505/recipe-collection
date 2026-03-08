@@ -1,0 +1,9 @@
+<navbar tittle="Likes" />
+<div class="w-screen h-[calc(100vh-4rem)] overflow-y-scroll p-5">
+  <grid-cards
+    [elementsArray]="recipes()"
+    [fromRecipes]="true"
+    (outputMealClicked)="toggleRecipeInList($event)"
+    url="/categories/recipes/steps"
+  />
+</div>

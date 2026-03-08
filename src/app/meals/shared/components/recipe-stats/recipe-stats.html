@@ -1,0 +1,13 @@
+@if (country() && category()) {
+  <div class="stats stats-vertical lg:stats-horizontal w-full shadow text-center">
+    <div class="stat">
+      <div class="stat-title text-[16px]">It comes from</div>
+      <div class="stat-value text-3xl">{{ country() }}</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-title text-[16px]">Category</div>
+      <div class="stat-value text-3xl">{{ category() }}</div>
+    </div>
+  </div>
+}

@@ -1,0 +1,17 @@
+@if (contentDialog()) {
+  <button class="btn btn-accent text-[15px] font-bold" (click)="dialog.showModal()">
+    {{ textButton() }}
+  </button>
+
+  <dialog #dialog class="modal">
+    <div class="modal-box w-11/12 max-w-5xl">
+      <h3 class="text-[24px] font-bold">{{ tittleDialog() }}</h3>
+      <p class="py-4 text-[20px]">{{ contentDialog() }}</p>
+      <div class="modal-action">
+        <form method="dialog">
+          <button class="btn">Close</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+}

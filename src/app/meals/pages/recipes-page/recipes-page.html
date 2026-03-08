@@ -1,0 +1,19 @@
+<navbar tittle="Recipes" />
+<div class="w-screen h-[calc(100vh-4rem)] overflow-y-scroll p-5" #divElement (scroll)="scroll()">
+  @switch (recipesResource.status()) {
+    @case ('error') {
+      <error textError="{{ recipesResource.error() }}" />
+    }
+    @case ('resolved') {
+      <grid-cards
+        [elementsArray]="recipesResource.value()!"
+        [fromRecipes]="true"
+        (outputMealClicked)="toggleRecipeInList($event)"
+        textButton="Check recipe"
+        url="/categories/recipes/steps"
+      />
+
+      <up-icon [divContainerRef]="this.divElementRef()" fromPage="recipes" />
+    }
+  }
+</div>

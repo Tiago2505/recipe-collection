@@ -1,0 +1,24 @@
+@if (ingredients() && measures()) {
+  <div class="w-full">
+    <ul class="list bg-base-100 rounded-box shadow-md">
+      <li class="p-4 pb-2 text-2xl opacity-60 tracking-wide text-center">{{ title() }}</li>
+
+      @for (ingredient of ingredients(); track $index; let idx = $index) {
+        @if (ingredient !== null && ingredient) {
+          <li class="list-row">
+            <div class="text-4xl font-thin opacity-30 tabular-nums">{{ idx + 1 }}</div>
+            <div>
+              <img class="size-20 rounded-box" [src]="createUrlImgIngredients(ingredient)" />
+            </div>
+            <div class="flex flex-col gap-y-5 list-col-grow">
+              <div class="text-2xl">{{ ingredient }}</div>
+              <div class="text-[16px] uppercase font-semibold opacity-60">
+                measure: {{ measures()[idx] }}
+              </div>
+            </div>
+          </li>
+        }
+      }
+    </ul>
+  </div>
+}

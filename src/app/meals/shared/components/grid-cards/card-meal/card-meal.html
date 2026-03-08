@@ -1,0 +1,38 @@
+<div class="card bg-base-200 w-[30em] shadow-sm">
+  @if (fromRecipes()) {
+    <header class="flex justify-between p-2">
+      <like-icon
+        [recipeIsLocalStorageLikesList]="recipeIsLiked()"
+        (outputLikeClicked)="shareRecipeClickedToGridCardsComponent($event)"
+      />
+
+      <save-icon
+        [recipeIsSavedLocalStorageList]="recipeIsSaved()"
+        (outputSaveClicked)="shareRecipeClickedToGridCardsComponent($event)"
+      />
+    </header>
+  }
+
+  <figure class="px-10 pt-10">
+    <img [src]="meal().img" [alt]="meal().name" class="rounded-xl" (load)="uploadImgs()" />
+  </figure>
+
+  <div class="card-body items-center">
+    <h2 class="card-title text-2xl">{{ meal().name }}</h2>
+
+    <div class="card-actions flex flex-col items-center">
+      <dialog-modal
+        textButton="Show description"
+        [tittleDialog]="meal().name"
+        [contentDialog]="meal().description"
+      />
+
+      <button
+        (click)="functionsService.passQueryParamsTo(meal(), url(), fromRecipes())"
+        class="btn btn-primary mt-5 text-xl"
+      >
+        {{ textButton() }}
+      </button>
+    </div>
+  </div>
+</div>

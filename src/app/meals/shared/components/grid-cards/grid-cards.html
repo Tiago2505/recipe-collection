@@ -1,0 +1,22 @@
+@if (!imgsAreReady() || !functionsService.scrollIsReady()) {
+  <is-loading />
+}
+
+<div
+  class="grid grid-cols-3 w-full h-full gap-y-10 justify-items-center"
+  [class.opacity-0]="!imgsAreReady()"
+>
+  @for (element of elementsArray(); track element.id) {
+    <card-meal
+      [meal]="element"
+      [fromRecipes]="fromRecipes()"
+      [url]="url()"
+      [textButton]="textButton()"
+      [totalImgsResource]="elementsArray().length"
+      [recipeIsLiked]="recipeIsLocalStorageList(element.id, 'like')"
+      [recipeIsSaved]="recipeIsLocalStorageList(element.id, 'save')"
+      (outputImgsAreReady)="imgsAreReady.set($event)"
+      (outputMealClicked)="shareMealClickedToRecipesPage($event)"
+    />
+  }
+</div>

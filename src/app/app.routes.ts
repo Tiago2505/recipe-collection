@@ -1,3 +1,22 @@
 import { Routes } from '@angular/router';
+import { HomePage } from './pages/home-page/home-page';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+
+  {
+    path: "home",
+    component: HomePage
+  },
+
+  {
+    path: "categories",
+    loadChildren: ()=> import("./meals/categories.route").then(c => c.CategoriesRoutes)
+  },
+
+  {
+    path: "**",
+    redirectTo: "home"
+  },
+
+
+];

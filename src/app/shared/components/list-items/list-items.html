@@ -1,0 +1,14 @@
+@if (listItems()) {
+  <ul class="list bg-base-100 rounded-box shadow-md w-full">
+    <li class="p-4 pb-2 text-2xl opacity-60 tracking-wide text-center">{{ listTitle() }}</li>
+
+    @for (item of listItems(); track $index; let idx = $index) {
+      <li class="flex items-center list-row">
+        <div class="text-4xl font-thin opacity-30 tabular-nums w-[15%]">{{ idx + 1 }}</div>
+        <div class="list-col-grow w-[85%]">
+          <div>{{ item | period }}</div>
+        </div>
+      </li>
+    }
+  </ul>
+}

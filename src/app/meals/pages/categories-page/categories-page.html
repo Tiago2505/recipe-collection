@@ -1,0 +1,19 @@
+<navbar />
+<div class="w-screen h-[calc(100vh-4rem)] overflow-y-scroll p-5" #divElement (scroll)="scroll()">
+  @switch (categoriesSource.status()) {
+    @case ('error') {
+      <error textError="{{ categoriesSource.error() }}" />
+    }
+
+    @case ('resolved') {
+      <grid-cards
+        [elementsArray]="categoriesSource.value()!"
+        [fromRecipes]="false"
+        textButton="Check recipes"
+        url="/categories/recipes"
+      />
+
+      <up-icon [divContainerRef]="divElementRef()" fromPage="categories" />
+    }
+  }
+</div>
